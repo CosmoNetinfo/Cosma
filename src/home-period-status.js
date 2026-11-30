@@ -10,7 +10,7 @@ export function homePeriodStatus(state,asOf=today()){
 }
 export function closedPeriodHTML(status){
  if(!status?.closed)return '';
- return `<section class="cycle-indicator period-finished" data-cycle-status="closed" aria-label="Mestruazioni terminate"><svg class="finished-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="var(--tint)"/><path d="m14 24 7 7 14-15" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Mestruazioni<br>terminate</h2><p>Fine registrata<br><strong>${fmt(status.end,true)}</strong></p><p class="finished-duration">${status.duration} ${status.duration===1?'giorno registrato':'giorni registrati'}</p></section>`;
+ return `<p class="period-finished" data-cycle-status="closed">Mestruazioni terminate il <strong>${fmt(status.end,true)}</strong> · <span class="finished-duration">${status.duration} ${status.duration===1?'giorno registrato':'giorni registrati'}</span></p>`;
 }
 export function missingPredictionText(state,asOf=today()){
  const a=analysis(state,asOf),n=a.used.length;

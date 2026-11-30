@@ -147,7 +147,7 @@ public class DatabaseStartupTest {
             awaitBody(scenario,"Modifica inizio ciclo");
             act(scenario,"const changed=new Date();changed.setDate(changed.getDate()-4);document.querySelector('#start').value=changed.getFullYear()+'-'+String(changed.getMonth()+1).padStart(2,'0')+'-'+String(changed.getDate()).padStart(2,'0');document.querySelector('form[data-form=\"period\"]').requestSubmit()");
             awaitBody(scenario,"Ciclo salvato.");
-            assertEquals("5",js(scenario,"document.querySelector('.ring-label strong').innerText"));
+            assertEquals("5",js(scenario,"document.querySelector('.cycle-day').innerText"));
             act(scenario,"document.querySelector('.cycle-start-link').click()");
             awaitBody(scenario,"Elimina questo inizio ciclo");
             act(scenario,"setTimeout(()=>document.querySelector('dialog [data-action=\"delete-period\"]').click(),0);true");

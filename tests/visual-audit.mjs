@@ -22,7 +22,3 @@ export async function textCollisions(page){return page.evaluate(()=>{
  }
  return overlaps;
 });}
-export async function ringLabelClear(page){return page.locator('.cycle-caption').evaluate(e=>{
- const caption=e.getBoundingClientRect(),ring=e.previousElementSibling.getBoundingClientRect();
- return caption.top>=ring.bottom+4&&caption.left>=ring.left-8&&caption.right<=ring.right+8&&!e.closest('.cycle-ring');
-});}

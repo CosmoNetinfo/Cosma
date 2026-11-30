@@ -4,6 +4,12 @@
 
 Richiesta di Dany: mostrare prossime mestruazioni e periodo fertile. Nuovo src/forecast.js; domain.js, protezioni, dati, firma e workflow invariati. Stima iniziale con meno di 3 intervalli; mestruazioni previste tratteggiate; periodo fertile attivabile (avvio guidato, Oggi, Calendario) con le esclusioni di FONTI S20. Questa decisione sostituisce il divieto precedente di ricavare una finestra fertile dal calendario. Restano le prove su telefono fisico.
 
+Nella stessa prova.6, schermata Oggi “a scena” approvata da Dany: Cosma al centro, colore secondo lo stato (rosa, verde acqua, lilla), settimana in alto, conto alla rovescia e comando per modificare l’inizio. Rimossi l’anello e il riquadro separato di mestruazioni terminate (ora una riga nella scena). Nessuna modifica a formule rispetto al commit delle previsioni.
+
+### Rimandato a un aggiornamento futuro (richiesta di Dany)
+
+Collegamento a Connessione Salute (Health Connect) e dati di attività fisica o sonno: non implementati, nessun nuovo permesso. Prima di farlo verificare su fonti ufficiali permessi, privacy, funzionamento con APK installato fuori dal Play Store e compatibilità con il telefono Huawei.
+
 ## Aggiornamento di verifica · v1.1.0-prova.5
 
 La correzione della Home è la stessa della prova.4. Quel tag si è fermato nel test nativo sul messaggio di salvataggio del Diario; il ramo principale con lo stesso codice è passato. Il test usava comandi JavaScript programmatici, che potevano partire mentre run() disattivava i pulsanti. La prova.5 controlla che l’interfaccia sia pronta e invia il comando nello stesso turno JavaScript, senza ripeterlo se eseguito. Restano tutte le verifiche del salvataggio reale, riapertura SQLite, date, PIN e protezione schermo. Nessuna modifica dell’app o delle formule rispetto alla prova.4.

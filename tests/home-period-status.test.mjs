@@ -4,7 +4,7 @@ import {initial,analysis,clone} from '../src/domain.js';
 import {homePeriodStatus,closedPeriodHTML,missingPredictionText} from '../src/home-period-status.js';
 const sample=()=>({...initial(),periods:[{id:'a',start:'2026-11-07'},{id:'b',start:'2026-12-06',end:'2026-12-13'}]});
 test('Caso sintetico: otto giorni registrati, due giorni dopo la fine la Home mostra la chiusura',()=>{
- const s=sample(),v=homePeriodStatus(s,'2026-12-15');assert.equal(v.closed,true);assert.equal(v.duration,8);const html=closedPeriodHTML(v);assert.match(html,/Mestruazioni<br>terminate/);assert.match(html,/13 dic 2026/);assert.match(html,/8 giorni registrati/);assert.doesNotMatch(html,/Giorno del ciclo|ring-label|cycle-ring/);
+ const s=sample(),v=homePeriodStatus(s,'2026-12-15');assert.equal(v.closed,true);assert.equal(v.duration,8);const html=closedPeriodHTML(v);assert.match(html,/Mestruazioni terminate/);assert.match(html,/13 dic 2026/);assert.match(html,/8 giorni registrati/);assert.doesNotMatch(html,/Giorno del ciclo|ring-label|cycle-ring/);
 });
 test('Durata chiusa ferma anche dopo settimane; il ciclo intero resta corretto internamente',()=>{
  const s=sample(),before=clone(s);for(const day of ['2026-12-15','2026-12-16','2027-01-04']){assert.equal(homePeriodStatus(s,day).duration,8);assert.equal(homePeriodStatus(s,day).end,'2026-12-13');}assert.equal(analysis(s,'2026-12-15').record.day,10);assert.deepEqual(s,before);
