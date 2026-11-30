@@ -1,4 +1,4 @@
-# Cosma — Fonti e metodo, versione Android 1.1.0
+# Cosma — Fonti e metodo, versione Android 1.1.1
 
 Aggiornamento 23 novembre 2026: per la mascotte si usa il catalogo locale `messaggi-cosma.md`; nessuna diagnosi, terapia, percentuale personale o nuova formula clinica. La raccomandazione NICE è **1.18.9**, non 1.18.8: il testo è stato riconfermato nell’indice del PDF ufficiale. In questa consultazione l’apertura diretta NICE/PMC ha restituito 403 o una verifica anti-bot; non viene dichiarata una nuova lettura integrale. Per FIGO è disponibile anche la copia dell’articolo nel [repository universitario dell’autore](https://escholarship.org/content/qt8p25g622/qt8p25g622.pdf). Le verifiche dettagliate sotto si riferiscono alla ricerca del 22 novembre.
 

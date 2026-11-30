@@ -1,4 +1,4 @@
-Cosma Android 1.1.0
+Cosma Android 1.1.1
 
 1. Apri README.md: il repository GitHub è già configurato.
 2. Scarica l'APK da https://github.com/CosmoNetinfo/Cosma/releases

@@ -1,4 +1,8 @@
-# Cosma · Android 1.1.0
+# Cosma · Android 1.1.1
+
+## 30 novembre 2026 · Release 1.1.1
+
+Calendario mensile più arioso: spazio fra le settimane e un po' più di distanza fra i giorni. Nessuna modifica a dati, calcoli o protezioni.
 
 ## 30 novembre 2026 · Release 1.1.0
 
@@ -36,9 +40,9 @@ Fertilità: l’utente ha confermato segnali e spiegazioni senza giorno personal
 99 test Node e prove dell’interfaccia locali superati, inclusi durata inclusiva, cambio mese/anno/bisestile, distinzione stima/registrazioni, nessun avanzamento automatico, chiusura retrodatata, rimozione tratteggi e riapertura. domain.js, protezioni native, workflow e firma non modificati. La nuova visualizzazione è separata in menstrual-days.js; non altera le formule della prossima mestruazione. I due test nativi devono passare nel workflow prima della firma. Restano le prove fisiche della checklist e i limiti precedenti.
 
 
-Diario del ciclo in italiano, con dati sul telefono e assistente locale Cosma. La versione **1.1.0** raccoglie le aggiunte del brief v1.1, la nuova schermata Oggi e le previsioni. Non ha una validazione clinica indipendente.
+Diario del ciclo in italiano, con dati sul telefono e assistente locale Cosma. La versione **1.1.1** raccoglie le aggiunte del brief v1.1, la nuova schermata Oggi e le previsioni. Non ha una validazione clinica indipendente.
 
-**[Scarica l’APK](https://github.com/CosmoNetinfo/Cosma/releases/download/v1.1.0/Cosma.apk)** · [Release e controllo del file](https://github.com/CosmoNetinfo/Cosma/releases/tag/v1.1.0).
+**[Scarica l’APK](https://github.com/CosmoNetinfo/Cosma/releases/download/v1.1.1/Cosma.apk)** · [Release e controllo del file](https://github.com/CosmoNetinfo/Cosma/releases/tag/v1.1.1).
 
 ## Installare o aggiornare, passo per passo
 
