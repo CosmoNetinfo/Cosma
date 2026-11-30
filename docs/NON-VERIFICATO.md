@@ -1,5 +1,14 @@
 # Limiti e verifiche mancanti
 
+## Aggiornamento 30 novembre 2026 · v1.1.0-prova.4
+
+Home dopo una fine confermata: mostra Mestruazioni terminate, ultimo giorno e durata effettiva inclusiva. L’anello e il numero crescente del ciclo intero non sono mostrati in questo stato. Il riepilogo rimane fermo dopo riapertura e nei giorni successivi; correggere la fine aggiorna soltanto la durata, un nuovo inizio riapre lo stato. Il conteggio scientifico dell’intero ciclo continua internamente perché un ciclo è misurato fra due inizi: nessuna formula viene modificata.
+
+La scheda della prossima mestruazione rimane visibile. Con almeno tre intervalli non esclusi fra quattro inizi mostra la fascia descrittiva esistente; con dati insufficienti spiega il requisito e offre Aggiungi le date precedenti. La fine del sanguinamento non crea un nuovo intervallo fra inizi e non viene usata come partenza di una previsione. Non si aggiungono date predefinite o stime non concordate.
+
+108 test Node e prove dell’interfaccia superati, incluse chiusura di otto giorni, giorni successivi, riapertura, due temi a 360/390/430 px, dati insufficienti, storico sufficiente e nuovo inizio. Date e screenshot dei test sono sintetici. I calcoli e le protezioni sono invariati. Il test nativo della mascotte ora attende il caricamento effettivo entro dieci secondi, mantenendo il controllo dell’immagine: correzione della temporizzazione già osservata nella prova.3, non modifica del comportamento dell’app. Il workflow esegue i due test Android prima di firmare; restano le prove su telefono fisico. Lo storico sotto descrive le versioni precedenti.
+
+
 ## Aggiornamento 25 novembre 2026 · v1.1.0-prova.3
 
 Icona Android corretta: rimosso il bordo viola apparente, più margine per le maschere del launcher, risorse alternative Capacitor sostituite. Avatar originale identico; composizione XML e PNG tecnicamente scalati, senza ritoccare o ridisegnare il personaggio. Anteprima in docs/ICONA-ANTEPRIMA.png, parametri e hash in ICONA-ANDROID.json. Riproduzione: COSMA_BROWSER impostato a Chrome, node scripts/icone-android.mjs. La resa sul telefono Huawei dell’utente richiede una prova reale.

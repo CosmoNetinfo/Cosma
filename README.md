@@ -1,5 +1,14 @@
 # Cosma · Android 1.1 di prova
 
+## Aggiornamento 30 novembre 2026 · v1.1.0-prova.4
+
+Home dopo una fine confermata: mostra Mestruazioni terminate, ultimo giorno e durata effettiva inclusiva. L’anello e il numero crescente del ciclo intero non sono mostrati in questo stato. Il riepilogo rimane fermo dopo riapertura e nei giorni successivi; correggere la fine aggiorna soltanto la durata, un nuovo inizio riapre lo stato. Il conteggio scientifico dell’intero ciclo continua internamente perché un ciclo è misurato fra due inizi: nessuna formula viene modificata.
+
+La scheda della prossima mestruazione rimane visibile. Con almeno tre intervalli non esclusi fra quattro inizi mostra la fascia descrittiva esistente; con dati insufficienti spiega il requisito e offre Aggiungi le date precedenti. La fine del sanguinamento non crea un nuovo intervallo fra inizi e non viene usata come partenza di una previsione. Non si aggiungono date predefinite o stime non concordate.
+
+108 test Node e prove dell’interfaccia superati, incluse chiusura di otto giorni, giorni successivi, riapertura, due temi a 360/390/430 px, dati insufficienti, storico sufficiente e nuovo inizio. Date e screenshot dei test sono sintetici. I calcoli e le protezioni sono invariati. Il test nativo della mascotte ora attende il caricamento effettivo entro dieci secondi, mantenendo il controllo dell’immagine: correzione della temporizzazione già osservata nella prova.3, non modifica del comportamento dell’app. Il workflow esegue i due test Android prima di firmare; restano le prove su telefono fisico. Lo storico sotto descrive le versioni precedenti.
+
+
 ## Aggiornamento 25 novembre 2026 · v1.1.0-prova.3
 
 Icona Android corretta: rimosso il bordo viola apparente, più margine per le maschere del launcher, risorse alternative Capacitor sostituite. Avatar originale identico; composizione XML e PNG tecnicamente scalati, senza ritoccare o ridisegnare il personaggio. Anteprima in docs/ICONA-ANTEPRIMA.png, parametri e hash in ICONA-ANDROID.json. Riproduzione: COSMA_BROWSER impostato a Chrome, node scripts/icone-android.mjs. La resa sul telefono Huawei dell’utente richiede una prova reale.
@@ -18,9 +27,9 @@ Fertilità: l’utente ha confermato segnali e spiegazioni senza giorno personal
 99 test Node e prove dell’interfaccia locali superati, inclusi durata inclusiva, cambio mese/anno/bisestile, distinzione stima/registrazioni, nessun avanzamento automatico, chiusura retrodatata, rimozione tratteggi e riapertura. domain.js, protezioni native, workflow e firma non modificati. La nuova visualizzazione è separata in menstrual-days.js; non altera le formule della prossima mestruazione. I due test nativi devono passare nel workflow prima della firma. Restano le prove fisiche della checklist e i limiti precedenti.
 
 
-Diario del ciclo in italiano, con dati sul telefono e assistente locale Cosma. La versione **1.1.0-prova.3** raccoglie tutte le aggiunte del brief v1.1 e la revisione grafica richiesta. È una versione da provare, senza validazione clinica indipendente.
+Diario del ciclo in italiano, con dati sul telefono e assistente locale Cosma. La versione **1.1.0-prova.4** raccoglie tutte le aggiunte del brief v1.1 e la revisione grafica richiesta. È una versione da provare, senza validazione clinica indipendente.
 
-**[Scarica l’APK](https://github.com/CosmoNetinfo/Cosma/releases/download/v1.1.0-prova.3/Cosma.apk)** · **[Scarica il pacchetto completo](https://github.com/CosmoNetinfo/Cosma/releases/download/v1.1.0-prova.3/Cosma-Android-1.1.0-prova.3-completo.zip)** · [Release e verifiche della compilazione](https://github.com/CosmoNetinfo/Cosma/releases/tag/v1.1.0-prova.3).
+**[Scarica l’APK](https://github.com/CosmoNetinfo/Cosma/releases/download/v1.1.0-prova.4/Cosma.apk)** · **[Scarica il pacchetto completo](https://github.com/CosmoNetinfo/Cosma/releases/download/v1.1.0-prova.4/Cosma-Android-1.1.0-prova.4-completo.zip)** · [Release e verifiche della compilazione](https://github.com/CosmoNetinfo/Cosma/releases/tag/v1.1.0-prova.4).
 
 ## Installare o aggiornare, passo per passo
 
@@ -83,7 +92,7 @@ Prima dell’importazione è conservata una copia locale protetta. **Annulla imp
 
 ## Test e prove ancora necessarie
 
-103 test Node superati e controlli dell’interfaccia in due temi, larghezze 360/390/430 px e undici pagine secondarie. Provati primo avvio con importazione e riapertura, pannelli rapidi, persistenza, PIN, backup, correzione degli inizi, calendario annuale, gesti e scritte separate nei percorsi verificati.
+108 test Node superati e controlli dell’interfaccia in due temi, larghezze 360/390/430 px e undici pagine secondarie. Provati primo avvio con importazione e riapertura, pannelli rapidi, persistenza, PIN, backup, correzione degli inizi, calendario annuale, gesti e scritte separate nei percorsi verificati.
 
 Il workflow ripete questi controlli e **due test nativi su emulatore Android API 35 prima di firmare**. L’esito effettivo della versione è nella Release e nei suoi risultati allegati; non considerare pronta una compilazione rossa. La ricevuta dell’APK scaricato verifica firma, hash, versione, permessi e immagini.
 

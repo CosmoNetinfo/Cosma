@@ -47,6 +47,14 @@ public class DatabaseStartupTest {
         }
         fail("Salvataggio non terminato entro il tempo previsto");
     }
+    private void awaitCosmaImage(ActivityScenario<MainActivity> scenario) throws Exception {
+        long end=SystemClock.elapsedRealtime()+10000;
+        while(SystemClock.elapsedRealtime()<end){
+            if("true".equals(js(scenario,"!!document.querySelector('#cosma-stage img') && document.querySelector('#cosma-stage img').complete && document.querySelector('#cosma-stage img').naturalWidth>0")))return;
+            SystemClock.sleep(100);
+        }
+        fail("L'immagine di Cosma non è stata caricata entro il tempo previsto");
+    }
     private void awaitSecure(ActivityScenario<MainActivity> scenario,boolean expected) throws Exception {
         long end=SystemClock.elapsedRealtime()+5000;
         while(SystemClock.elapsedRealtime()<end){
@@ -113,7 +121,7 @@ public class DatabaseStartupTest {
             String pose=js(scenario,"document.querySelector('#cosma-stage img').getAttribute('src')");
             assertTrue("Posa originale a figura intera",java.util.Arrays.asList("cosma-in-piedi.png","cosma-saluta-intera.png","cosma-abbraccio.png","cosma-dorme-intera.png").contains(pose));
             assertEquals("Cosma a figura intera",js(scenario,"document.querySelector('#cosma-stage img').alt"));
-            assertEquals("true",js(scenario,"document.querySelector('#cosma-stage img').complete && document.querySelector('#cosma-stage img').naturalWidth>0"));
+            awaitCosmaImage(scenario);
             awaitSecure(scenario,true);
             js(scenario,"document.querySelector('main [data-action=\"privacy\"]').click()");
             awaitBody(scenario,"Consenti screenshot e anteprima");

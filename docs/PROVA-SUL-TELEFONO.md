@@ -120,3 +120,10 @@ Usa prima dati finti e conserva un backup cifrato. Installa l’aggiornamento so
 - [ ] Installa sopra la versione precedente: icona senza segni viola o tagli nell’installatore Huawei, Home e Impostazioni Android. Prova maschera tonda/quadrata se il launcher lo permette.
 - [ ] Seleziona Calma e Con energia: entrambe marcate, conservate dopo Salva e riapertura. Togli solo una voce e ripeti.
 - [ ] Ripeti nel pannello rapido e con backup/ripristino e JSON/CSV Cosma. Un umore precedente rimane selezionato dopo l’aggiornamento.
+
+## Home dopo la fine, prova.4
+
+- [ ] Con un esempio fittizio concluso prima di oggi, verifica Mestruazioni terminate, data di fine e durata inclusiva, senza anello o numero crescente.
+- [ ] Chiudi e riapri: riepilogo e durata sono identici. Correggi la fine: cambia la durata, non l’ancora della previsione.
+- [ ] Con meno di tre intervalli, verifica la spiegazione e Aggiungi le date precedenti. Con almeno quattro inizi non esclusi, verifica la fascia e i dati in Come l’ho calcolato?.
+- [ ] Un nuovo primo giorno rimuove il riepilogo chiuso e riapre lo stato. Aggiorna l’APK senza disinstallare e controlla i dati già presenti.

@@ -1487,3 +1487,10 @@ dialog.bottom-sheet:before{content:"";display:block;width:40px;height:4px;border
 .home-week-legend{flex-wrap:wrap;row-gap:8px}
 .menstrual-plan{padding:16px 20px;border:1px solid var(--border);border-radius:24px;background:var(--surface);margin:16px 0}
 .menstrual-plan p{margin:0 0 8px}.menstrual-plan .actions{display:flex;flex-wrap:wrap;gap:8px}.menstrual-plan .actions button{min-height:48px}
+
+.period-finished{width:176px;align-self:center;justify-self:start;text-align:left;padding:8px 0}
+.period-finished .finished-mark{width:48px;height:48px;display:block;margin-bottom:16px}
+.period-finished h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.3px;margin:0 0 16px}
+.period-finished p{font-size:14px;line-height:24px;color:var(--muted);margin:0 0 8px}
+.period-finished p strong{font-weight:600;color:var(--text)}
+.period-finished .finished-duration{font-size:16px;color:var(--text);margin-bottom:0}

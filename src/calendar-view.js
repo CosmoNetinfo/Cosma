@@ -1,3 +1,4 @@
+import {missingPredictionText} from './home-period-status.js';
 import {menstrualDayInfo} from './menstrual-days.js';
 import {addD,validDate,today,analysis,fmt} from './domain.js';
 export function monthDates(month){if(!validDate(month)||month.slice(8)!=='01')throw Error('Mese non valido.');const first=new Date(month+'T12:00:00Z'),offset=(first.getUTCDay()+6)%7;return Array.from({length:42},(_,i)=>{const date=addD(month,i-offset);return date.slice(0,7)===month.slice(0,7)?date:null;});}
@@ -9,5 +10,5 @@ export function yearCalendarHTML(state,year,{button,esc},asOf=today()){
 
 export function calendarSummaryHTML(state,{button},asOf=today()){
  const a=analysis(state,asOf),pr=a.prediction,past=pr&&pr.high<asOf;
- return `<section class="card calendar-estimate"><h2>${past?'Ultima fascia descrittiva':'Prossimo inizio stimato'}</h2><p class="estimated-date">${pr?fmt(pr.low,true)+' – '+fmt(pr.high,true):'Dati ancora pochi'}</p><p class="hint">${a.record?'Primo giorno usato: '+fmt(a.record.ls,true)+'.':'Registra un primo giorno reale per iniziare.'}</p><p class="hint">${past?'La fascia è passata e non viene spostata automaticamente.':pr?'Stima descrittiva basata sui cicli passati: può cambiare, non è una previsione medica.':'Servono almeno tre intervalli completi registrati.'}</p>${button('calculation','Come l’ho calcolato?','method-link')}</section>`;
+ return `<section class="card calendar-estimate"><h2>${past?'Ultima fascia descrittiva':'Prossimo inizio stimato'}</h2><p class="estimated-date">${pr?fmt(pr.low,true)+' – '+fmt(pr.high,true):'Dati ancora pochi'}</p><p class="hint">${a.record?'Primo giorno usato: '+fmt(a.record.ls,true)+'.':'Registra un primo giorno reale per iniziare.'}</p><p class="hint">${past?'La fascia è passata e non viene spostata automaticamente.':pr?'Stima descrittiva basata sui cicli passati: può cambiare, non è una previsione medica.':missingPredictionText(state,asOf)}</p>${button('calculation','Come l’ho calcolato?','method-link')}</section>`;
 }
