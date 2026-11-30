@@ -86,6 +86,17 @@ public class DatabaseStartupTest {
         }
         fail("Testo atteso: "+expected+". Schermata effettiva: "+body);
     }
+    private void act(ActivityScenario<MainActivity> scenario,String expression) throws Exception {
+        long end=SystemClock.elapsedRealtime()+10000;
+        while(SystemClock.elapsedRealtime()<end){
+            // Controllo e azione nello stesso turno JavaScript: requestSubmit
+            // programmatico non deve aggirare i pulsanti disabilitati da run().
+            String executed=js(scenario,"(()=>{if(document.body.dataset.busy==='true')return false;"+expression+";return true;})()");
+            if("true".equals(executed))return;
+            SystemClock.sleep(100);
+        }
+        fail("L'interfaccia non è pronta per il comando entro il tempo previsto");
+    }
     @Test public void firstStartSaveAndReloadUseNativeDatabase() throws Exception {
         // Stessa situazione segnalata: vault esiste, vault_parts manca.
         // Si rifiuta di modificare un archivio preesistente: solo emulatore vuoto.
@@ -99,62 +110,62 @@ public class DatabaseStartupTest {
         }
         try(ActivityScenario<MainActivity> scenario=ActivityScenario.launch(MainActivity.class)){
             awaitBody(scenario,"Ciao, sono Cosma.");
-            js(scenario,"document.querySelector('[data-action=\"skip-onboarding\"]').click()");
+            act(scenario,"document.querySelector('[data-action=\"skip-onboarding\"]').click()");
             awaitBody(scenario,"Iniziamo da una data.");
-            js(scenario,"document.querySelector('[data-action=\"cosma-tour-pause\"]')?.click()");
+            act(scenario,"document.querySelector('[data-action=\"cosma-tour-pause\"]')?.click()");
             awaitIdle(scenario);
-            js(scenario,"document.querySelector('[data-action=\"new-period\"]').click()");
+            act(scenario,"document.querySelector('[data-action=\"new-period\"]').click()");
             awaitBody(scenario,"Primo giorno");
-            js(scenario,"const d=new Date();d.setDate(d.getDate()-2);document.querySelector('#start').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');document.querySelector('form[data-form=\"period\"]').requestSubmit()");
+            act(scenario,"const d=new Date();d.setDate(d.getDate()-2);document.querySelector('#start').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');document.querySelector('form[data-form=\"period\"]').requestSubmit()");
             awaitBody(scenario,"Ciclo salvato.");
-            js(scenario,"document.querySelector('[data-tab=\"diario\"]').click()");
+            act(scenario,"document.querySelector('[data-tab=\"diario\"]').click()");
             awaitBody(scenario,"Note facoltative");
-            js(scenario,"const note=document.querySelector('#note');note.value='Prova nativa senza dati reali';note.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('form[data-form=\"diary\"]').requestSubmit()");
+            act(scenario,"const note=document.querySelector('#note');note.value='Prova nativa senza dati reali';note.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('form[data-form=\"diary\"]').requestSubmit()");
             awaitBody(scenario,"Diario salvato.");
             scenario.recreate();
             awaitBody(scenario,"Prossime mestruazioni");
-            js(scenario,"document.querySelector('[data-tab=\"diario\"]').click()");
+            act(scenario,"document.querySelector('[data-tab=\"diario\"]').click()");
             awaitBody(scenario,"Note facoltative");
             assertEquals("Prova nativa senza dati reali",js(scenario,"document.querySelector('#note').value"));
-            js(scenario,"document.querySelector('#header [data-action=\"settings\"]').click()");
+            act(scenario,"document.querySelector('#header [data-action=\"settings\"]').click()");
             awaitBody(scenario,"Screenshot e privacy");
             String pose=js(scenario,"document.querySelector('#cosma-stage img').getAttribute('src')");
             assertTrue("Posa originale a figura intera",java.util.Arrays.asList("cosma-in-piedi.png","cosma-saluta-intera.png","cosma-abbraccio.png","cosma-dorme-intera.png").contains(pose));
             assertEquals("Cosma a figura intera",js(scenario,"document.querySelector('#cosma-stage img').alt"));
             awaitCosmaImage(scenario);
             awaitSecure(scenario,true);
-            js(scenario,"document.querySelector('main [data-action=\"privacy\"]').click()");
+            act(scenario,"document.querySelector('main [data-action=\"privacy\"]').click()");
             awaitBody(scenario,"Consenti screenshot e anteprima");
-            js(scenario,"document.querySelector('[name=\"allowScreenshots\"]').checked=true;document.querySelector('form[data-form=\"privacy\"]').requestSubmit()");
+            act(scenario,"document.querySelector('[name=\"allowScreenshots\"]').checked=true;document.querySelector('form[data-form=\"privacy\"]').requestSubmit()");
             awaitBody(scenario,"Screenshot consentiti");
             awaitSecure(scenario,false);
             scenario.recreate();
             awaitBody(scenario,"Prossime mestruazioni");
             awaitSecure(scenario,false);
             assertEquals("Cosma a figura intera",js(scenario,"document.querySelector('#cosma-stage img').alt"));
-            js(scenario,"document.querySelector('.cycle-start-link').click()");
+            act(scenario,"document.querySelector('.cycle-start-link').click()");
             awaitBody(scenario,"Modifica inizio ciclo");
-            js(scenario,"const changed=new Date();changed.setDate(changed.getDate()-4);document.querySelector('#start').value=changed.getFullYear()+'-'+String(changed.getMonth()+1).padStart(2,'0')+'-'+String(changed.getDate()).padStart(2,'0');document.querySelector('form[data-form=\"period\"]').requestSubmit()");
+            act(scenario,"const changed=new Date();changed.setDate(changed.getDate()-4);document.querySelector('#start').value=changed.getFullYear()+'-'+String(changed.getMonth()+1).padStart(2,'0')+'-'+String(changed.getDate()).padStart(2,'0');document.querySelector('form[data-form=\"period\"]').requestSubmit()");
             awaitBody(scenario,"Ciclo salvato.");
             assertEquals("5",js(scenario,"document.querySelector('.ring-label strong').innerText"));
-            js(scenario,"document.querySelector('.cycle-start-link').click()");
+            act(scenario,"document.querySelector('.cycle-start-link').click()");
             awaitBody(scenario,"Elimina questo inizio ciclo");
-            js(scenario,"setTimeout(()=>document.querySelector('dialog [data-action=\"delete-period\"]').click(),0);true");
+            act(scenario,"setTimeout(()=>document.querySelector('dialog [data-action=\"delete-period\"]').click(),0);true");
             confirmNativeDialog();
             awaitBody(scenario,"Iniziamo da una data.");
-            js(scenario,"document.querySelector('[data-tab=\"diario\"]').click()");
+            act(scenario,"document.querySelector('[data-tab=\"diario\"]').click()");
             awaitBody(scenario,"Note facoltative");
             assertEquals("Prova nativa senza dati reali",js(scenario,"document.querySelector('#note').value"));
-            js(scenario,"document.querySelector('#header [data-action=\"settings\"]').click()");
+            act(scenario,"document.querySelector('#header [data-action=\"settings\"]').click()");
             awaitBody(scenario,"Screenshot e privacy");
-            js(scenario,"document.querySelector('main [data-action=\"security\"]').click()");
+            act(scenario,"document.querySelector('main [data-action=\"security\"]').click()");
             awaitBody(scenario,"Nuovo PIN o password");
-            js(scenario,"document.querySelector('[data-form=\"enable-pin\"] #password').value='12345678';document.querySelector('[data-form=\"enable-pin\"] #repeat').value='12345678';document.querySelector('[data-form=\"enable-pin\"]').requestSubmit()");
+            act(scenario,"document.querySelector('[data-form=\"enable-pin\"] #password').value='12345678';document.querySelector('[data-form=\"enable-pin\"] #repeat').value='12345678';document.querySelector('[data-form=\"enable-pin\"]').requestSubmit()");
             awaitBody(scenario,"Blocca subito");
-            js(scenario,"document.querySelector('main [data-action=\"lock\"]').click()");
+            act(scenario,"document.querySelector('main [data-action=\"lock\"]').click()");
             awaitBody(scenario,"Il tuo spazio è protetto.");
             awaitSecure(scenario,true);
-            js(scenario,"document.querySelector('[data-form=\"unlock\"] #password').value='12345678';document.querySelector('[data-form=\"unlock\"]').requestSubmit()");
+            act(scenario,"document.querySelector('[data-form=\"unlock\"] #password').value='12345678';document.querySelector('[data-form=\"unlock\"]').requestSubmit()");
             awaitBody(scenario,"Blocca subito");
             awaitSecure(scenario,false);
         }

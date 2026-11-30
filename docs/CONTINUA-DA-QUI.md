@@ -1,5 +1,10 @@
 # Continuare Cosma da qui
 
+## Aggiornamento di verifica · v1.1.0-prova.5
+
+La correzione della Home è la stessa della prova.4. Quel tag si è fermato nel test nativo sul messaggio di salvataggio del Diario; il ramo principale con lo stesso codice è passato. Il test usava comandi JavaScript programmatici, che potevano partire mentre run() disattivava i pulsanti. La prova.5 controlla che l’interfaccia sia pronta e invia il comando nello stesso turno JavaScript, senza ripeterlo se eseguito. Restano tutte le verifiche del salvataggio reale, riapertura SQLite, date, PIN e protezione schermo. Nessuna modifica dell’app o delle formule rispetto alla prova.4.
+
+
 ## Aggiornamento 30 novembre 2026 · v1.1.0-prova.4
 
 Home dopo una fine confermata: mostra Mestruazioni terminate, ultimo giorno e durata effettiva inclusiva. L’anello e il numero crescente del ciclo intero non sono mostrati in questo stato. Il riepilogo rimane fermo dopo riapertura e nei giorni successivi; correggere la fine aggiorna soltanto la durata, un nuovo inizio riapre lo stato. Il conteggio scientifico dell’intero ciclo continua internamente perché un ciclo è misurato fra due inizi: nessuna formula viene modificata.
@@ -27,7 +32,7 @@ Fertilità: l’utente ha confermato segnali e spiegazioni senza giorno personal
 99 test Node e prove dell’interfaccia locali superati, inclusi durata inclusiva, cambio mese/anno/bisestile, distinzione stima/registrazioni, nessun avanzamento automatico, chiusura retrodatata, rimozione tratteggi e riapertura. domain.js, protezioni native, workflow e firma non modificati. La nuova visualizzazione è separata in menstrual-days.js; non altera le formule della prossima mestruazione. I due test nativi devono passare nel workflow prima della firma. Restano le prove fisiche della checklist e i limiti precedenti.
 
 
-Stato: **v1.1.0-prova.4**, completamento funzionale del delta v1.1 e revisione grafica richiesta. Repository https://github.com/CosmoNetinfo/Cosma, ramo main. Leggi README.md, docs/NON-VERIFICATO.md, FONTI.md, messaggi-cosma.md e docs/BRIEF-COSMA-v1.1-DELTA.md; controlla prima eventuali commit e Release successivi.
+Stato: **v1.1.0-prova.5**, completamento funzionale del delta v1.1 e revisione grafica richiesta. Repository https://github.com/CosmoNetinfo/Cosma, ramo main. Leggi README.md, docs/NON-VERIFICATO.md, FONTI.md, messaggi-cosma.md e docs/BRIEF-COSMA-v1.1-DELTA.md; controlla prima eventuali commit e Release successivi.
 
 ## Già fatto, da conservare
 
