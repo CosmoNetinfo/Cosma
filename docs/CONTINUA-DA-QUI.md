@@ -1,5 +1,9 @@
 # Continuare Cosma da qui
 
+## Aggiornamento 30 novembre 2026 · v1.1.0-prova.6 (scritta da Claude)
+
+Richiesta di Dany: mostrare prossime mestruazioni e periodo fertile. Nuovo src/forecast.js; domain.js, protezioni, dati, firma e workflow invariati. Stima iniziale con meno di 3 intervalli; mestruazioni previste tratteggiate; periodo fertile attivabile (avvio guidato, Oggi, Calendario) con le esclusioni di FONTI S20. Questa decisione sostituisce il divieto precedente di ricavare una finestra fertile dal calendario. Restano le prove su telefono fisico.
+
 ## Aggiornamento di verifica · v1.1.0-prova.5
 
 La correzione della Home è la stessa della prova.4. Quel tag si è fermato nel test nativo sul messaggio di salvataggio del Diario; il ramo principale con lo stesso codice è passato. Il test usava comandi JavaScript programmatici, che potevano partire mentre run() disattivava i pulsanti. La prova.5 controlla che l’interfaccia sia pronta e invia il comando nello stesso turno JavaScript, senza ripeterlo se eseguito. Restano tutte le verifiche del salvataggio reale, riapertura SQLite, date, PIN e protezione schermo. Nessuna modifica dell’app o delle formule rispetto alla prova.4.

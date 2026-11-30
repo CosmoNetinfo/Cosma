@@ -14,11 +14,11 @@ test('Pieno soltanto per mestruazioni registrate: nessun flusso futuro o fine in
  assert.deepEqual(homeWeek(s,'2026-11-23').map(d=>d.kind),['planned','planned','planned','planned','none','none','none']);
  assert.equal(s.periods[0].end,undefined);
 });
-test('Tratteggio per tutti i giorni nella fascia descrittiva, senza ridurla al centro',()=>{
+test('Tratteggio dalla fascia del prossimo inizio alla durata indicativa',()=>{
  const s=initial();s.periods=['2026-07-01','2026-07-27','2026-08-24','2026-09-23'].map(start=>({id:start,start,exclude:false}));
  const date='2026-10-18',before=clone(s),a=analysis(s,date),days=homeWeek(s,date);
  assert.equal(a.prediction.low,'2026-10-19');assert.equal(a.prediction.high,'2026-10-23');
- assert.deepEqual(days.map(d=>d.kind),['none','estimated','estimated','estimated','estimated','estimated','none']);
+ assert.deepEqual(days.map(d=>d.kind),['none','estimated','estimated','estimated','estimated','estimated','estimated']);
  assert.deepEqual(s,before);assert.deepEqual(analysis(s,date),a);
 });
 test('Dati pochi o fascia passata: niente tratteggio spostato e niente giorni fertili dedotti dai segnali',()=>{
@@ -29,7 +29,7 @@ test('Dati pochi o fascia passata: niente tratteggio spostato e niente giorni fe
 });
 test('Una fascia con estremi coincidenti rimane una stima tratteggiata, mai una data certa',()=>{
  const s=initial();s.periods=['2026-07-01','2026-07-29','2026-08-26','2026-09-23'].map(start=>({id:start,start,exclude:false}));
- const date='2026-10-19';assert.equal(homeWeek(s,date).filter(d=>d.kind==='estimated').length,1);
+ const date='2026-10-19';assert.equal(homeWeek(s,date).filter(d=>d.kind==='estimated').length,5);
  const html=homeWeekHTML(s,{esc:String,button:(action,text,cls,attrs)=>`<button class="${cls}" ${attrs}>${text}</button>`},date);
- assert.equal((html.match(/class="home-week-day estimated"/g)||[]).length,1);assert.match(html,/fascia stimata dell’inizio, non una data certa/);assert.equal((html.match(/data-date=/g)||[]).length,7);
+ assert.equal((html.match(/class="home-week-day estimated"/g)||[]).length,5);assert.match(html,/mestruazioni previste, non una data certa/);assert.equal((html.match(/data-date=/g)||[]).length,7);
 });

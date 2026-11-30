@@ -73,7 +73,7 @@ Pose aggiuntive ancora non disponibili: curiosa, pensierosa, che festeggia, che 
 
 La prossima mestruazione è una **proiezione descrittiva**: primo giorno effettivamente registrato più minimo/massimo degli ultimi sei intervalli completi non esclusi, solo con almeno tre intervalli disponibili. Non è un intervallo di confidenza, non ha una percentuale di affidabilità nota e può non contenere il prossimo inizio. Con pochi dati il limite è esplicito; una fascia passata non viene spostata automaticamente. **Come l’ho calcolato?** mostra dati utilizzati e fonti.
 
-Nessuna regola fissa meno 14 giorni, nessuna localizzazione automatica della finestra fertile e nessuna conferma clinica dell’ovulazione. Temperatura, muco e LH restano osservazioni facoltative consultabili. La convenzione biologica relativa −5/0 non diventa un calendario personale. Le schede sulle fasi sono informazioni generali, senza attribuire una fase all’utente.
+Dalla prova.6: nessuna regola fissa meno 14 giorni; il periodo fertile, solo se attivato, è una fascia ampia stimata dal calendario (FONTI S20), non validata. Nessuna conferma clinica dell’ovulazione. Temperatura, muco e LH restano osservazioni facoltative consultabili. Cosma non è un contraccettivo. Le schede sulle fasi sono informazioni generali, senza attribuire una fase all’utente.
 
 Le formule della base sono conservate: [confronto automatico](docs/FORMULE-CONSERVATE.json). Fonti e limiti: [FONTI.md](FONTI.md), [NON-VERIFICATO.md](docs/NON-VERIFICATO.md). Cosma non fa diagnosi e non suggerisce terapie o dosaggi.
 

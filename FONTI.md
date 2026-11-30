@@ -160,10 +160,10 @@ La previsione clinica di Cosma; copertura del prossimo ciclo tramite media ± de
 
 - Giorno: distanza civile UTC dal più recente inizio registrato più uno; nessuna fase ormonale dedotta dall’anello. L’arco è un’indicazione grafica rispetto alla durata media arrotondata (o al valore iniziale con pochi dati), saturata per evitare giri multipli. Non è un indicatore di fertilità.
 - Durata del ciclo: distanza fra inizi consecutivi. Sanguinamento: fine meno inizio più uno, solo con fine esplicita.
-- Proiezione: ultimi sei intervalli completi non esclusi manualmente, minimo e massimo aggiunti all’ultimo inizio. Con meno di tre intervalli nessuna proiezione. Se gli estremi coincidono si mostra il dato osservato, senza inventare incertezza. La prossima mestruazione può cadere fuori dalla fascia. La data non slitta automaticamente se è passata.
+- Proiezione: ultimi sei intervalli completi non esclusi manualmente, minimo e massimo aggiunti all’ultimo inizio. Con meno di tre intervalli nessuna fascia: dal 30 novembre 2026 si mostra una stima iniziale (S20). Se gli estremi coincidono si mostra il dato osservato, senza inventare incertezza. La prossima mestruazione può cadere fuori dalla fascia. La data non slitta automaticamente se è passata.
 - Media aritmetica e deviazione standard campionaria (denominatore n−1), solo descrittive in Statistiche. Nessuna probabilità, percentuale di successo o intervallo di confidenza. La finestra di sei intervalli e il minimo di tre sono scelte di prodotto, non soglie cliniche validate (S16, contesto S07).
 - Esclusioni: scelte dalla persona, visibili e reversibili; nessun intervallo viene scartato automaticamente per durata.
-- Finestra relativa −5/0 (S05): funzione didattica verificata dai test, non applicata al calendario personale. La modalità fertilità abilita i dati grezzi, senza un algoritmo personale non validato.
+- Finestra relativa −5/0 (S05): la funzione di test resta; dal 30 novembre 2026 la modalità fertilità mostra anche la fascia a calendario descritta in S20.
 - BBT, muco, LH: grafico e dati originali, nessuna conferma clinica o intervallo retrospettivo numerico (S01, S10). Il testo “segnali compatibili con ovulazione” descrive il significato possibile delle osservazioni, non certifica che siano presenti nella persona.
 - Scala quotidiana personale 0–3, sei voci: non DRSP, non strumento diagnostico. I giorni mancanti rimangono mancanti. Nessuna diagnosi di sindrome o disturbo premestruale.
 - Avvisi: riferimento adulte 24–38 giorni e sanguinamento oltre 8 giorni (S02–S03); adolescente 21–45 e oltre 7 (S04). Avviso dopo almeno due degli ultimi tre intervalli fuori riferimento: questa regola di comparsa è una scelta di prodotto, non una soglia clinica convalidata. La frequenza non viene classificata con metodo contraccettivo registrato; gravidanza e puerperio non sono identificati automaticamente.
@@ -220,3 +220,15 @@ La pagina descrive una durata generalmente di 2–7 giorni, spesso circa cinque.
 La finestra biologica è costituita dal giorno dell’ovulazione e dai cinque precedenti; le probabilità sono generalmente maggiori nei due giorni prima dell’ovulazione. Sono indicazioni relative all’ovulazione, non date ricavabili con precisione dal solo primo giorno delle mestruazioni. La collocazione varia anche con cicli regolari. Un aumento urinario LH può precedere l’ovulazione entro circa due giorni, ma non la conferma; possono esserci falsi positivi. Muco e temperatura sono segnali e misure, non una diagnosi o una certificazione personale. Per la temperatura restano i limiti NICE di S01.
 
 Uso nell’app: spiegazioni qualitative e accesso alle osservazioni grezze in Conoscere la mia fertilità; nessun giorno personale più fertile, nessun intervallo datato ricostruito dai segnali, percentuale o formula meno 14. Nessun nuovo algoritmo di fertilità validato è stato trovato o dichiarato. L’utente ha confermato questa scelta il 25 novembre 2026.
+
+## Previsioni e periodo fertile: decisione del 30 novembre 2026
+
+### S20 — Stima a calendario, non validata clinicamente
+
+**NHS, Periods and fertility in the menstrual cycle.** [Pagina NHS](https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/), revisione indicata 5 gennaio 2023, consultata il 30 novembre 2026. Affidabilità A (ente sanitario); la data di riesame prevista, gennaio 2026, risulta superata.
+
+- La pagina indica che nella maggior parte delle donne l’ovulazione avviene circa 10–16 giorni prima delle mestruazioni successive e che gli spermatozoi possono sopravvivere fino a 7 giorni. NICE CG156 (linea guida poi sostituita) indicava 12–16: si usa l’intervallo più ampio.
+- Calcolo: ovulazione possibile da (prima data del prossimo inizio − 16) a (ultima data − 10); fascia fertile anticipata di altri 5 giorni (S05), mai prima dell’ultimo inizio registrato. Il calcolo combina queste fonti: Cosma non lo ha validato. Possono esserci giorni fertili fuori dalla fascia (S06, S07, S08).
+- Scelte di prodotto: modalità attivata dall’utente; almeno 3 intervalli; differenza fra cicli fino a 9 giorni (ispirata a S03); esclusa con metodo contraccettivo registrato, adolescenza, test di gravidanza positivo nel ciclo o proiezione passata. Un test LH positivo recente è segnalato e non sposta le date.
+- Stima iniziale delle mestruazioni con meno di 3 intervalli: ultimo inizio + media degli intervalli disponibili, oppure durata di riferimento delle preferenze (28 se non modificata). Sul calendario le mestruazioni previste vanno dalla prima data possibile fino alla durata indicativa dopo l’ultima.
+- Cosma non è un contraccettivo né un dispositivo medico.
