@@ -1,4 +1,8 @@
-# Cosma · Android 1.1 di prova
+# Cosma · Android 1.1.0
+
+## 30 novembre 2026 · Release 1.1.0
+
+Nuova schermata Oggi con Cosma al centro, prossime mestruazioni (anche come stima iniziale), giorni previsti sul calendario e periodo fertile stimato, facoltativo. Il periodo fertile è una fascia dal calendario (FONTI S20), non validata clinicamente. Cosma non è un contraccettivo né un dispositivo medico. Test automatici ed emulatore Android; i limiti ancora aperti, comprese le prove su telefono fisico, sono in [NON-VERIFICATO.md](docs/NON-VERIFICATO.md). Le sezioni seguenti sono lo storico delle versioni di prova.
 
 ## Aggiornamento di verifica · v1.1.0-prova.5
 
@@ -32,9 +36,9 @@ Fertilità: l’utente ha confermato segnali e spiegazioni senza giorno personal
 99 test Node e prove dell’interfaccia locali superati, inclusi durata inclusiva, cambio mese/anno/bisestile, distinzione stima/registrazioni, nessun avanzamento automatico, chiusura retrodatata, rimozione tratteggi e riapertura. domain.js, protezioni native, workflow e firma non modificati. La nuova visualizzazione è separata in menstrual-days.js; non altera le formule della prossima mestruazione. I due test nativi devono passare nel workflow prima della firma. Restano le prove fisiche della checklist e i limiti precedenti.
 
 
-Diario del ciclo in italiano, con dati sul telefono e assistente locale Cosma. La versione **1.1.0-prova.5** raccoglie tutte le aggiunte del brief v1.1 e la revisione grafica richiesta. È una versione da provare, senza validazione clinica indipendente.
+Diario del ciclo in italiano, con dati sul telefono e assistente locale Cosma. La versione **1.1.0** raccoglie le aggiunte del brief v1.1, la nuova schermata Oggi e le previsioni. Non ha una validazione clinica indipendente.
 
-**[Scarica l’APK](https://github.com/CosmoNetinfo/Cosma/releases/download/v1.1.0-prova.5/Cosma.apk)** · **[Scarica il pacchetto completo](https://github.com/CosmoNetinfo/Cosma/releases/download/v1.1.0-prova.5/Cosma-Android-1.1.0-prova.5-completo.zip)** · [Release e verifiche della compilazione](https://github.com/CosmoNetinfo/Cosma/releases/tag/v1.1.0-prova.5).
+**[Scarica l’APK](https://github.com/CosmoNetinfo/Cosma/releases/download/v1.1.0/Cosma.apk)** · [Release e controllo del file](https://github.com/CosmoNetinfo/Cosma/releases/tag/v1.1.0).
 
 ## Installare o aggiornare, passo per passo
 

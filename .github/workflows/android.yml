@@ -136,7 +136,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Cosma $COSMA_VERSION_NAME" --notes 'Versione di prova Android. Leggi README, FONTI e checklist prima di usare dati reali.'
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Cosma $COSMA_VERSION_NAME" --notes 'Cosma per Android. Non è un contraccettivo né un dispositivo medico. Leggi README, FONTI e NON-VERIFICATO.'
           gh release upload "$GITHUB_REF_NAME" Cosma.apk Cosma.apk.sha256 --clobber
       - name: Elimina la chiave dal computer temporaneo
         if: always()
